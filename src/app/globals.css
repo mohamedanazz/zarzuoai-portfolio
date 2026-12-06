@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Taken from the mascot itself. Headings use a dot-matrix face (Doto, round dots) so the
+   page speaks in the robot's LED visor; body text stays a plain grotesque. Colours:
+   visor glass (black), housing (panels), plating (silver text), LED cyan (hero + actions),
+   trim blue (status). */
+@theme {
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-dots: var(--font-doto), var(--font-instrument), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #000000;          /* visor glass — page */
+  --color-graphite: #0c0d0f;     /* alternate band */
+  --color-charcoal: #141619;     /* housing — panels */
+  --color-steel: #22252a;        /* inputs / hover */
+  --color-line: rgb(201 206 214 / 0.12);
+  --color-line-strong: rgb(201 206 214 / 0.22);
+
+  --color-fg: #eef1f5;
+  --color-fg-muted: #a9b0ba;     /* plating silver, 9:1 on black */
+  --color-fg-subtle: #858c96;    /* 5.8:1 on black */
+
+  --color-cyan: #34e0ff;         /* LED cyan */
+  --color-cyan-soft: #93edff;
+  --color-blue: #3b6bff;         /* trim blue */
+
+  --color-ok: #4ade80;
+  --color-warn: #fbbf24;
+  --color-err: #f87171;
+
+  --radius-card: 1rem;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-fg);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgb(47 216 255 / 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p { text-wrap: pretty; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ───────────────────────── Utilities ───────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) { padding-inline: 2rem; }
+}
+
+/* Small heading for lists and footer columns: sentence case, not a tracked-out label. */
+@utility eyebrow {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-fg-muted);
+}
+
+@utility hairline {
+  border-color: var(--color-line);
+}
+
+/* Dot-matrix headings — round LED dots like the robot's face. */
+@utility display {
+  font-family: var(--font-dots);
+  font-weight: 900;
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -0.045em;
+  word-spacing: -0.12em;
+  line-height: 1.02;
+  /* Dots read as lit LEDs, not holes. The hero's .led overrides this with the cyan glow. */
+  text-shadow: 0 0 10px rgb(238 241 245 / 0.28);
+}
+
+/* The visor glow: only the hero headline lights up. */
+@utility led {
+  color: var(--color-cyan);
+  text-shadow: 0 0 14px rgb(52 224 255 / 0.45), 0 0 42px rgb(52 224 255 / 0.18);
+}
+
+@utility card-surface {
+  background: var(--color-charcoal);
+  border-radius: var(--radius-card);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes dash-flow {
+  to { stroke-dashoffset: -28; }
+}
